@@ -2,7 +2,9 @@
   "ExpandedNodes": [
     "",
     "\\.github",
-    "\\.github\\workflows"
+    "\\.github\\workflows",
+    "\\tests"
   ],
+  "SelectedNode": "\\tests\\test_models.py",
   "PreviewInSolutionExplorer": false
 }

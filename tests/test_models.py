@@ -11,6 +11,12 @@ def test_transport_modes_mapping():
     assert TRANSPORT_MODES[3] == "Bus"
     assert len(TRANSPORT_MODES) == 8
 
+def test_transport_modes_known_entries():
+    for code in [0, 1, 2, 3, 4, 5, 6, 7]:
+        assert code in TRANSPORT_MODES
+        assert isinstance(TRANSPORT_MODES[code], str)
+        assert len(TRANSPORT_MODES[code]) > 0
+
 
 def test_route_repr_and_attributes():
     route = Route("R1", "10", "Downtown Express", 3)
@@ -30,8 +36,74 @@ def test_stop_and_trip_repr():
     assert trip.service_id == "WK"
     assert "Northbound" in repr(trip)
 
+def test_route_unknown_mode_repr_behavior():
+    route = Route("R_UNK", "99", "Unknown Line", 99)
+    assert route.route_type == 99
+    assert repr(route) == "Route(ID: R_UNK, Name: 99 - Unknown Line)"
+
+def test_stop_coordinates_and_repr():
+    stop = Stop("S_ZERO", "Origin Point", 0.0, 0.0)
+    assert stop.stop_id == "S_ZERO"
+    assert stop.lat == 0.0
+    assert stop.lon == 0.0
+    assert "S_ZERO" in repr(stop)
+    assert "Origin Point" in repr(stop)
+
+
+def test_trip_attributes_and_repr():
+    trip = Trip("T_100", "R1", "WE", "Southbound")
+    assert trip.trip_id == "T_100"
+    assert trip.route_id == "R1"
+    assert trip.service_id == "WE"
+    assert trip.headsign == "Southbound"
+    assert "T_100" in repr(trip)
+
 
 def test_calendar_days():
     cal = Calendar("WK", True, True, True, True, True, False, False, "20260101", "20261231")
     assert cal.days == [True, True, True, True, True, False, False]
+    assert cal.start_date == "20260101"
+
+def test_calendar_weekday_schedule():
+    cal = Calendar(
+        "WK",
+        True, True, True, True, True, False, False,
+        "20260101",
+        "20260630",
+    )
+    assert cal.days == [True, True, True, True, True, False, False]
+    assert cal.start_date == "20260101"
+    assert cal.end_date == "20260630"
+
+
+def test_calendar_weekend_schedule():
+    cal = Calendar(
+        "WE",
+        False, False, False, False, False, True, True,
+        "20260101",
+        "20260630",
+    )
+    assert cal.days == [False, False, False, False, False, True, True]
+    assert cal.service_id == "WE"
+
+
+def test_calendar_seven_day_schedule():
+    cal = Calendar(
+        "DAILY",
+        True, True, True, True, True, True, True,
+        "20260101",
+        "20261231",
+    )
+    assert cal.days == [True, True, True, True, True, True, True]
+    assert cal.end_date == "20261231"
+
+
+def test_calendar_no_service_schedule():
+    cal = Calendar(
+        "NONE",
+        False, False, False, False, False, False, False,
+        "20260101",
+        "20260102",
+    )
+    assert cal.days == [False, False, False, False, False, False, False]
     assert cal.start_date == "20260101"
