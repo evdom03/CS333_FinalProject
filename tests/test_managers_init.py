@@ -3,7 +3,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from CS333_FinalProject import DatabaseManager, RealtimeManager
+from CS333_FinalProject import DatabaseManager, RealtimeManager, Calendar, Route, Stop, TRANSPORT_MODES, Trip
 
 
 def test_database_manager_init_sets_attributes_and_no_connection():
