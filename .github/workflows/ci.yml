@@ -46,4 +46,4 @@ jobs:
           DB_PASSWORD: password
           DB_HOST: localhost
         run: |
-          pytest --cov=. --cov-report=term-missing
+          python -m pytest --cov=. --cov-report=term-missing
