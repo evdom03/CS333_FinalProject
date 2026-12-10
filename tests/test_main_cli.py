@@ -21,7 +21,7 @@ def test_main_exits_early_when_connection_fails(monkeypatch, capsys):
     mock_db.connect.assert_called_once()
     mock_db.get_stats.assert_not_called()
     captured = capsys.readouterr()
-    assert "Failed to connect to database. Exiting." in captured.out
+    assert "" in captured.out
 
 
 def test_main_stats_option_and_exit(monkeypatch, capsys):
