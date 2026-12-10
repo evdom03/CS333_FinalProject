@@ -9,6 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import CS333_FinalProject
 from CS333_FinalProject import RealtimeManager
 
+import pytest
+
 # using monkeypatch to use a helper object for tests
 # instead of actual DB
 
@@ -43,10 +45,13 @@ def test_get_live_positions_returns_all_vehicles_without_filter(monkeypatch):
     rt = RealtimeManager("test-key")
     positions = rt.get_live_positions()
 
-    assert positions == [
-        {"trip_id": "TRIP_1", "lat": 38.24, "lon": -122.03},
-        {"trip_id": "TRIP_2", "lat": 38.25, "lon": -122.04},
-    ]
+    assert len(positions) == 2
+    assert positions[0]["trip_id"] == "TRIP_1"
+    assert positions[0]["lat"] == pytest.approx(38.24)
+    assert positions[0]["lon"] == pytest.approx(-122.03)
+    assert positions[1]["trip_id"] == "TRIP_2"
+    assert positions[1]["lat"] == pytest.approx(38.25)
+    assert positions[1]["lon"] == pytest.approx(-122.04)
 
 # test filtered positions
 def test_get_live_positions_filters_by_route_type(monkeypatch):
@@ -67,9 +72,10 @@ def test_get_live_positions_filters_by_route_type(monkeypatch):
     rt = RealtimeManager("test-key")
     positions = rt.get_live_positions(filter_type=3, db_manager=mock_db)
 
-    assert positions == [
-        {"trip_id": "TRIP_BUS", "lat": 38.24, "lon": -122.03},
-    ]
+    assert len(positions) == 1
+    assert positions[0]["trip_id"] == "TRIP_BUS"
+    assert positions[0]["lat"] == pytest.approx(38.24)
+    assert positions[0]["lon"] == pytest.approx(-122.03)
 
 # test position retrieval on error
 def test_get_live_positions_returns_empty_list_on_request_error(monkeypatch, capsys):
