@@ -495,7 +495,7 @@ class RealtimeManager:
 
 def main():
     DB_NAME = "ca_transit"
-    USER = "evdom"
+    USER = "postgres"
     PASS = "3ll1s0nD"
 
     db_manager = DatabaseManager(DB_NAME, USER, PASS)

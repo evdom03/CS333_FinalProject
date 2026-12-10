@@ -1,5 +1,5 @@
 stop_id,stop_name,stop_lat,stop_lon
-S1,Central Station,38.2494,-122.0400
-S2,Civic Center,38.2450,-122.0350
-S3,North Gate,38.2550,-122.0380
-S4,Campus Plaza,38.2410,-122.0290
+S1,Central Station,38.2494,-122.04
+S2,Civic Center,38.245,-122.035
+S3,North Gate,38.255,-122.038
+S4,Campus Plaza,38.241,-122.029
