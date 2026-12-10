@@ -5,6 +5,6 @@
     "\\.github\\workflows",
     "\\tests"
   ],
-  "SelectedNode": "\\tests\\test_models.py",
+  "SelectedNode": "\\tests\\test_database_seeding.py",
   "PreviewInSolutionExplorer": false
 }
