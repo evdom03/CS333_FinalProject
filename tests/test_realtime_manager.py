@@ -16,6 +16,8 @@ from CS333_FinalProject import RealtimeManager
 # into expected bytes format for GTFS response
 def _build_feed_bytes(vehicles):
     feed = gtfs_realtime_pb2.FeedMessage()
+    feed.header.gtfs_realtime_version = "2.0"
+    feed.header.incrementality = gtfs_realtime_pb2.FeedHeader.FULL_DATASET
     for trip_id, lat, lon in vehicles:
         entity = feed.entity.add()
         entity.id = trip_id

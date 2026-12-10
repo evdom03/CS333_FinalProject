@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\evdom\\OneDrive\\Desktop\\CS333\\CS333_FinalProject\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\evdom\\OneDrive\\Desktop\\CS333\\CS333_FinalProject\\tests\\test_realtime_manager.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:tests\\test_realtime_manager.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\evdom\\OneDrive\\Desktop\\CS333\\CS333_FinalProject\\tests\\test_database_seeding.py||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:tests\\test_database_seeding.py||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
@@ -39,6 +43,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "test_realtime_manager.py",
+              "DocumentMoniker": "C:\\Users\\evdom\\OneDrive\\Desktop\\CS333\\CS333_FinalProject\\tests\\test_realtime_manager.py",
+              "RelativeDocumentMoniker": "tests\\test_realtime_manager.py",
+              "ToolTip": "C:\\Users\\evdom\\OneDrive\\Desktop\\CS333\\CS333_FinalProject\\tests\\test_realtime_manager.py",
+              "RelativeToolTip": "tests\\test_realtime_manager.py",
+              "ViewState": "AgIAABcAAAAAAAAAAAAAAFMAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
+              "WhenOpened": "2026-12-10T02:22:01.829Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "test_database_seeding.py",
               "DocumentMoniker": "C:\\Users\\evdom\\OneDrive\\Desktop\\CS333\\CS333_FinalProject\\tests\\test_database_seeding.py",
               "RelativeDocumentMoniker": "tests\\test_database_seeding.py",
@@ -51,7 +68,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "test_database_manager.py",
               "DocumentMoniker": "C:\\Users\\evdom\\OneDrive\\Desktop\\CS333\\CS333_FinalProject\\tests\\test_database_manager.py",
               "RelativeDocumentMoniker": "tests\\test_database_manager.py",
@@ -63,7 +80,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "test_managers_init.py",
               "DocumentMoniker": "C:\\Users\\evdom\\OneDrive\\Desktop\\CS333\\CS333_FinalProject\\tests\\test_managers_init.py",
               "RelativeDocumentMoniker": "tests\\test_managers_init.py",
@@ -75,7 +92,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "test_models.py",
               "DocumentMoniker": "C:\\Users\\evdom\\OneDrive\\Desktop\\CS333\\CS333_FinalProject\\tests\\test_models.py",
               "RelativeDocumentMoniker": "tests\\test_models.py",
@@ -87,7 +104,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "ci.yml",
               "DocumentMoniker": "C:\\Users\\evdom\\OneDrive\\Desktop\\CS333\\CS333_FinalProject\\.github\\workflows\\ci.yml",
               "RelativeDocumentMoniker": ".github\\workflows\\ci.yml",
@@ -99,7 +116,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "CS333_FinalProject.py",
               "DocumentMoniker": "C:\\Users\\evdom\\OneDrive\\Desktop\\CS333\\CS333_FinalProject\\CS333_FinalProject.py",
               "RelativeDocumentMoniker": "CS333_FinalProject.py",

@@ -4,6 +4,7 @@ from unittest.mock import MagicMock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import CS333_FinalProject
 from CS333_FinalProject import DatabaseManager
 
 # helper function to make a fake cursor
@@ -238,3 +239,57 @@ def test_seed_calendar_rolls_back_on_error(tmp_path):
 
     mock_conn.rollback.assert_called_once()
     mock_conn.commit.assert_not_called()
+
+# test seed trips on full chunk processing
+def test_seed_trips_processes_full_chunk(tmp_path, monkeypatch):
+    csv_file = tmp_path / "trips.csv"
+    csv_file.write_text("", encoding="utf-8")
+
+    rows = [
+        {
+            "trip_id": f"T{i}",
+            "route_id": "R1",
+            "service_id": "WK",
+            "trip_headsign": "Downtown",
+        }
+        for i in range(10000)
+    ]
+    monkeypatch.setattr(CS333_FinalProject.csv, "DictReader", lambda f: rows)
+
+    db = DatabaseManager("transit_db", "postgres", "password")
+    mock_conn, mock_cursor = _make_mock_conn_with_cursor()
+    mock_cursor.fetchone.side_effect = [(0,), (0,), (0,), (0,), (0,), (0,)]
+    db.conn = mock_conn
+
+    db.seed_trips(str(csv_file))
+
+    mock_cursor.executemany.assert_called_once()
+    mock_conn.commit.assert_called_once()
+
+# test seed stop times full chunk
+def test_seed_stop_times_processes_full_chunk(tmp_path, monkeypatch):
+    csv_file = tmp_path / "stop_times.csv"
+    csv_file.write_text("", encoding="utf-8")
+
+    rows = [
+        {
+            "trip_id": "T1",
+            "stop_id": "S1",
+            "stop_sequence": str(i + 1),
+            "arrival_time": "08:00:00",
+            "departure_time": "08:01:00",
+        }
+        for i in range(20000)
+    ]
+    monkeypatch.setattr(CS333_FinalProject.csv, "DictReader", lambda f: rows)
+
+    db = DatabaseManager("transit_db", "postgres", "password")
+    mock_conn, mock_cursor = _make_mock_conn_with_cursor()
+    mock_cursor.rowcount = 20000
+    mock_cursor.fetchone.side_effect = [(0,), (0,), (0,), (0,), (0,), (0,)]
+    db.conn = mock_conn
+
+    db.seed_stop_times(str(csv_file))
+
+    mock_cursor.executemany.assert_called_once()
+    mock_conn.commit.assert_called_once()

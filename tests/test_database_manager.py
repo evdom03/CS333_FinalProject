@@ -183,3 +183,79 @@ def test_get_stats_prints_table_counts(capsys):
     captured = capsys.readouterr()
     assert "Routes      : 10 rows" in captured.out
     assert "Stop_times  : 500 rows" in captured.out
+
+# test print stats on error
+def test_get_stats_prints_error_on_failure(capsys):
+    db = DatabaseManager("transit_db", "postgres", "password")
+    mock_conn, mock_cursor = _make_mock_conn_with_cursor()
+    mock_cursor.execute.side_effect = RuntimeError("stats failed")
+    db.conn = mock_conn
+
+    db.get_stats()
+
+    captured = capsys.readouterr()
+    assert "Error fetching stats: stats failed" in captured.out
+
+# test search route id error
+def test_search_route_by_id_prints_error_on_failure(capsys):
+    db = DatabaseManager("transit_db", "postgres", "password")
+    mock_conn, mock_cursor = _make_mock_conn_with_cursor()
+    mock_cursor.execute.side_effect = RuntimeError("route query failed")
+    db.conn = mock_conn
+
+    db.search_route_by_id("R1")
+
+    captured = capsys.readouterr()
+    assert "Search error: route query failed" in captured.out
+
+# test search stops error
+def test_search_stops_returns_empty_list_on_error(capsys):
+    db = DatabaseManager("transit_db", "postgres", "password")
+    mock_conn, mock_cursor = _make_mock_conn_with_cursor()
+    mock_cursor.execute.side_effect = RuntimeError("stop query failed")
+    db.conn = mock_conn
+
+    results = db.search_stops("Main")
+
+    assert results == []
+    captured = capsys.readouterr()
+    assert "Stop search error: stop query failed" in captured.out
+
+# test reachable stops error
+def test_get_reachable_arrival_stops_returns_empty_list_on_error(capsys):
+    db = DatabaseManager("transit_db", "postgres", "password")
+    mock_conn, mock_cursor = _make_mock_conn_with_cursor()
+    mock_cursor.execute.side_effect = RuntimeError("reachable query failed")
+    db.conn = mock_conn
+
+    results = db.get_reachable_arrival_stops("S1", "Airport")
+
+    assert results == []
+    captured = capsys.readouterr()
+    assert "Reachable stops error: reachable query failed" in captured.out
+
+# test find direct trips error
+def test_find_direct_trips_by_id_returns_empty_list_on_error(capsys):
+    db = DatabaseManager("transit_db", "postgres", "password")
+    mock_conn, mock_cursor = _make_mock_conn_with_cursor()
+    mock_cursor.execute.side_effect = RuntimeError("direct trip query failed")
+    db.conn = mock_conn
+
+    results = db.find_direct_trips_by_id("S1", "S2")
+
+    assert results == []
+    captured = capsys.readouterr()
+    assert "Detailed Trip lookup error: direct trip query failed" in captured.out
+
+# test find nearest stops error
+def test_find_nearest_stops_returns_empty_list_on_error(capsys):
+    db = DatabaseManager("transit_db", "postgres", "password")
+    mock_conn, mock_cursor = _make_mock_conn_with_cursor()
+    mock_cursor.execute.side_effect = RuntimeError("proximity query failed")
+    db.conn = mock_conn
+
+    results = db.find_nearest_stops(38.24, -122.03)
+
+    assert results == []
+    captured = capsys.readouterr()
+    assert "Proximity search error: proximity query failed" in captured.out
