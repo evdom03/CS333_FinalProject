@@ -69,17 +69,17 @@ jobs:
           else
             printf "psycopg[binary]\npandas\nrequests\ngtfs-realtime-bindings\n" > dist/transit_app/requirements.txt
           fi
-          tar -czf transit_app_release.tar.gz -C dist transit_app
+          (cd dist && zip -r ../transit_app_release.zip transit_app)
 
       - name: Upload Workflow Artifact
         uses: actions/upload-artifact@v4
         with:
           name: transit-app-release
-          path: transit_app_release.tar.gz
+          path: transit_app_release.zip
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
           name: Transit App Build #${{ github.run_number }}
-          files: transit_app_release.tar.gz
+          files: transit_app_release.zip
