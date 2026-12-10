@@ -5,6 +5,6 @@
     "\\.github\\workflows",
     "\\tests"
   ],
-  "SelectedNode": "\\tests\\test_realtime_manager.py",
+  "SelectedNode": "\\tests\\test_main_cli.py",
   "PreviewInSolutionExplorer": false
 }
