@@ -5,6 +5,6 @@
     "\\.github\\workflows",
     "\\tests"
   ],
-  "SelectedNode": "\\tests\\test_integration_db.py",
+  "SelectedNode": "\\.github\\workflows\\cicd.yml",
   "PreviewInSolutionExplorer": false
 }

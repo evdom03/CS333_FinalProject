@@ -1,0 +1,85 @@
+name: Transit App CI/CD
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgis/postgis:17-3.7
+        env:
+          POSTGRES_DB: transit_db
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.7'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install "psycopg[binary]" pandas requests gtfs-realtime-bindings pytest pytest-cov
+
+      - name: Run Tests with Pytest
+        env:
+          DB_NAME: transit_db
+          DB_USER: postgres
+          DB_PASSWORD: password
+          DB_HOST: localhost
+        run: |
+          python -m pytest --cov=. --cov-report=term-missing
+
+  deploy:
+    needs: build-and-test
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Package Release Bundle
+        run: |
+          mkdir -p dist/transit_app
+          cp CS333_FinalProject.py README.md dist/transit_app/
+          if [ -f requirements.txt ]; then
+            cp requirements.txt dist/transit_app/
+          else
+            printf "psycopg[binary]\npandas\nrequests\ngtfs-realtime-bindings\n" > dist/transit_app/requirements.txt
+          fi
+          tar -czf transit_app_release.tar.gz -C dist transit_app
+
+      - name: Upload Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: transit-app-release
+          path: transit_app_release.tar.gz
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Transit App Build #${{ github.run_number }}
+          files: transit_app_release.tar.gz
