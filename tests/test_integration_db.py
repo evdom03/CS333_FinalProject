@@ -12,14 +12,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import CS333_FinalProject
 from CS333_FinalProject import DatabaseManager, RealtimeManager
 
-pytestmark = pytest.mark.integration
-
 DB_CONFIG = {
-    "dbname": os.getenv("TEST_DB_NAME", "ca_transit_test"),
-    "user": os.getenv("TEST_DB_USER", "postgres"),
-    "password": os.getenv("TEST_DB_PASSWORD", "postgres"),
-    "host": os.getenv("TEST_DB_HOST", "127.0.0.1"),
-    "port": int(os.getenv("TEST_DB_PORT", "5432")),
+    "dbname": os.getenv("DB_NAME", "transit_db"),
+    "user": os.getenv("DB_USER", "postgres"),
+    "password": os.getenv("DB_PASSWORD", "password"),
+    "host": os.getenv("DB_HOST", "localhost"),
+    "port": int(os.getenv("DB_PORT", "5432")),
 }
 
 # makes a DB manager instance with a live connection

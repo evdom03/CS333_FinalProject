@@ -56,7 +56,7 @@
               "RelativeDocumentMoniker": "tests\\test_integration_db.py",
               "ToolTip": "C:\\Users\\evdom\\OneDrive\\Desktop\\CS333\\CS333_FinalProject\\tests\\test_integration_db.py",
               "RelativeToolTip": "tests\\test_integration_db.py",
-              "ViewState": "AgIAAOcAAAAAAAAAAAAywPcAAAAlAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
               "WhenOpened": "2026-12-10T05:10:05.582Z",
               "EditorCaption": ""
@@ -71,8 +71,7 @@
               "RelativeToolTip": "tests\\test_main_cli.py",
               "ViewState": "AgIAACYAAAAAAAAAAAAywHgAAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-12-10T03:03:57.929Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-10T03:03:57.929Z"
             },
             {
               "$type": "Document",
