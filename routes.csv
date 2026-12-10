@@ -1,0 +1,3 @@
+route_id,agency_id,route_short_name,route_long_name,route_type
+R1,RG,1,Downtown Express,3
+R2,RG,2,University Line,3
