@@ -506,6 +506,7 @@ def main():
 
         while True:
             print("\n--- Main Menu ---")
+            print("DEMO LINE TO SHOW CHANGES")
             print("1.) Seed All Data")
             print("2.) Check Database Stats")
             print("3.) Search for a Route")
